@@ -83,15 +83,11 @@ size_t strbcat(char *dst, const char *src, size_t dstbufsize)
 		return strblen(src);
 	size_t dleft = dstbufsize - 1; // -1 for \0
 
-	for (; *dst != '\0'; ++dst)
-		;
-	const size_t dstlen = dst - odst;
-
-	if (dleft < dstlen) {
-		size_t totlen = strblen(src) + dstlen; // \0 included by strblen
-		return totlen;
+	while (*dst != '\0' && dleft != 0) {
+		++dst;
+		--dleft;
 	}
-	dleft -= dstlen;
+	const size_t dstlen = dst - odst;
 
 	while (*src != '\0') {
 		if (dleft > 0) {
