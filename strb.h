@@ -44,18 +44,18 @@ size_t strbcpy(char *dst, const char *src, size_t dstbufsize);
  */
 size_t strbcat(char *dst, const char *src, size_t dstbufsize);
 
-#ifndef STRB_EXCLUDE_STRL
 /*
- * strlcpy,
- * just strbpy but the return is -1
+ * strblcpy,
+ * replacement for BSD's strlcpy for any platform
+ * just strbcpy but the return is -1
  */
-size_t strbcpy(char *dst, const char *src, size_t dstbufsize);
+size_t strblcpy(char *dst, const char *src, size_t dstbufsize);
 /*
- * strlcat,
+ * strblcat,
+ * replacement for BSD's strlcat for any platform
  * just strbcat but the return is -1
  */
-size_t strlcat(char *dst, const char *src, size_t dstbufsize);
-#endif // STRB_EXCLUDE_STRL
+size_t strblcat(char *dst, const char *src, size_t dstbufsize);
 
 #ifdef STRB_IMPLEMENTATION
 
@@ -118,17 +118,15 @@ size_t strbcat(char *dst, const char *src, size_t dstbufsize)
 	return totlen;
 }
 
-#ifndef STRB_EXCLUDE_STRL
-size_t strlcpy(char *dst, const char *src, size_t dstbufsize)
+size_t strblcpy(char *dst, const char *src, size_t dstbufsize)
 {
 	return strbcpy(dst, src, dstbufsize) - 1;
 }
 
-size_t strlcat(char *dst, const char *src, size_t dstbufsize)
+size_t strblcat(char *dst, const char *src, size_t dstbufsize)
 {
 	return strbcat(dst, src, dstbufsize) - 1;
 }
-#endif // STRB_EXCLUDE_STRL
 
 #endif //STRB_IMPLEMENTATION
 #endif //STRB_H_
