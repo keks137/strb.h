@@ -1,4 +1,4 @@
-/* This library is licensed under BSD-0. The license can be found at the end of the file. In laymans term: do what you want. */
+/* This library is licensed under BSD-0. The license can be found at the end of this file. */
 #ifndef STRB_H_
 #define STRB_H_
 /*
@@ -43,6 +43,20 @@ size_t strbcpy(char *dst, const char *src, size_t dstbufsize);
  * so if dstbufsize < return there was concatenation
  */
 size_t strbcat(char *dst, const char *src, size_t dstbufsize);
+
+#ifndef STRB_EXCLUDE_STRL
+/*
+ * strlcpy,
+ * just strbpy but the return is -1
+ */
+size_t strbcpy(char *dst, const char *src, size_t dstbufsize);
+/*
+ * strlcat,
+ * just strbcat but the return is -1
+ */
+size_t strlcat(char *dst, const char *src, size_t dstbufsize);
+#endif // STRB_EXCLUDE_STRL
+
 #ifdef STRB_IMPLEMENTATION
 
 size_t strblen(const char *str)
@@ -103,6 +117,18 @@ size_t strbcat(char *dst, const char *src, size_t dstbufsize)
 	size_t totlen = srclen + dstlen + 1; // +1 for \0
 	return totlen;
 }
+
+#ifndef STRB_EXCLUDE_STRL
+size_t strlcpy(char *dst, const char *src, size_t dstbufsize)
+{
+	return strbcpy(dst, src, dstbufsize) - 1;
+}
+
+size_t strlcat(char *dst, const char *src, size_t dstbufsize)
+{
+	return strbcat(dst, src, dstbufsize) - 1;
+}
+#endif // STRB_EXCLUDE_STRL
 
 #endif //STRB_IMPLEMENTATION
 #endif //STRB_H_
